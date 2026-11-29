@@ -27,6 +27,7 @@ from evaluators.rules import (
     TRUSTLINE_ANY_FREEZE_MASK,
     TRUSTLINE_DEEP_FREEZE_MASK,
     audit_broker_cover_invariant,
+    audit_closed_ended_vault_v1_1,
     audit_vault_access_flags,
     audit_vault_nav_parity,
     audit_vault_unrealized_loss,
@@ -203,7 +204,11 @@ def evaluate_snapshot_risk(
     # 1. Auditoría de Control de Acceso y Paridad NAV (XLS-65 Vault)
     if vault_node:
         vault_object_id = _extract_object_id(vault_raw, "vault")
-        vault_metrics: Dict[str, Any] = {"object_id": vault_object_id}
+        vault_metrics: Dict[str, Any] = {
+            "object_id": vault_object_id,
+            "is_confidential": False,
+            "data_completeness": "COMPLETE",
+        }
         if "Flags" in vault_node:
             flags_audit = audit_vault_access_flags(vault_node.get("Flags"))
             logger.debug("Auditoría Flags Bóveda: %s", flags_audit)
@@ -287,13 +292,45 @@ def evaluate_snapshot_risk(
             elif loss_audit["status"] == "HEALTHY" and healthy_keys_out is not None:
                 healthy_keys_out.append(("XLS65_UNREALIZED_LOSS", vault_object_id))
 
+        if vault_node.get("VaultKind") is not None:
+            current_ripple_time = int(time.time()) - 946684800
+            lifecycle_audit = audit_closed_ended_vault_v1_1(vault_node, current_ripple_time)
+            vault_metrics.update(
+                {
+                    "vault_kind": lifecycle_audit["vault_kind"],
+                    "phase": lifecycle_audit["phase"],
+                    "lifecycle_status": lifecycle_audit["status"],
+                }
+            )
+            if lifecycle_audit["status"] in {"MATURITY_BUFFER_VIOLATION", "INVALID_OPEN_ENDED_FOR_V1_1"}:
+                alerts.append(
+                    {
+                        "level": "WARNING",
+                        "source": "XLS65_LIFECYCLE_V1_1",
+                        "object_id": vault_object_id,
+                        "ledger_index": ledger_index,
+                        "metrics": lifecycle_audit,
+                        "message": (
+                            f"Alerta ciclo de vida XLS-65 ({lifecycle_audit['status']}): "
+                            f"VaultKind={lifecycle_audit['vault_kind']} | "
+                            f"Phase={lifecycle_audit['phase']} | Ledger={ledger_index}"
+                        ),
+                    }
+                )
+            elif lifecycle_audit["status"] == "HEALTHY" and healthy_keys_out is not None:
+                healthy_keys_out.append(("XLS65_LIFECYCLE_V1_1", vault_object_id))
+
         if metrics_out is not None:
             metrics_out["vault"] = vault_metrics
 
     # 2. Auditoría de Solvencia FLCR Cash-Basis V1_1 (XLS-66 LoanBroker)
     if broker_node:
         broker_object_id = _extract_object_id(broker_raw, "loan_broker")
-        broker_metrics: Dict[str, Any] = {"object_id": broker_object_id}
+        broker_metrics: Dict[str, Any] = {
+            "object_id": broker_object_id,
+            "is_confidential": False,
+            "data_completeness": "COMPLETE",
+        }
         flc = broker_node.get("CoverAvailable", broker_node.get("FirstLossCapital"))
         principal = broker_node.get("DebtTotal", broker_node.get("PrincipalDebt"))
         if flc is not None and principal is not None:

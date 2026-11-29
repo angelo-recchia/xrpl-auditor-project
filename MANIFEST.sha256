@@ -1,8 +1,8 @@
 {
     "project": "Proyecto Hermes v2.0.0",
     "author": "Angelo Recchia",
-    "timestamp_utc": "2026-11-22T18:28:22.420563+00:00",
-    "master_repository_sha256": "542ed4f730494238ec8ec85eb69d89f2fb3ab19bd1fa0dfd0a38d0bd02ca16ca",
+    "timestamp_utc": "2026-11-29T10:59:49.369730+00:00",
+    "master_repository_sha256": "eb11b71f5ee1caeba23809a97e9b910b39e9098802e8afdee1626c682fd714b8",
     "files_manifest": {
         ".env.example": "f50813f43a53ece27fac281fcb5ef695485cbf8d167b5078cfec9ca374e16ee7",
         ".gitignore": "7a2faae0758bdf0ad3a46536fe39a8ff4dbd57e0959928f1077f292f64fcbc74",
@@ -15,7 +15,7 @@
         "RESEARCH_PROPOSAL_HERMES.md": "f372508cf33ccf2675b416e8e540b1023c098d4972116636e9d920e9fca87f27",
         "auditoria_final.txt": "34ff639d2ea626624f209bca7d4636ea368dc0a89e480cb390325ef74a0e931b",
         "docker-compose.yml": "ac1619b5391fb267827200212ce83b6f8fd99397bcf4dae98e1212b73a1905ea",
-        "main.py": "f59307adbf6731a2168b333726b87d168b68fa1560b30727ac5e2c74803280d9",
+        "main.py": "569f33f1e61171ce7a9810093aff5d51f2981be26a3adaf0651dfc99a12ecaf2",
         "pytest.ini": "a3b8bf20771430113d6b062d7ce1f43d974cea902826bead634f188511847398",
         "requirements.txt": "262626fb0c17afffb25bfdae24bbf1e453df887b48108e2a4de2750431901516",
         "run_sentinel.py": "1f63885a2bc1c5568b10107143bce202c9a9802fdf5dbc3732bf50318d0ccb1a",
@@ -24,7 +24,7 @@
         "actions/multisig_builder.py": "fc1571acb440443f6679b031a835fb4b233752caaec559393fd1edb8bbbebb6a",
         "browser/engine.py": "b145b20a54574795de4d42d4a0e9017e396ae616a9a8e39ed0058b12df1cee4d",
         "config/__init__.py": "38d0c067f4c3c301b7de72aac06c1af4ade33adf8a10c1f2192ba29a8e0b6865",
-        "config/networks.json": "a156a56ab7dd80ca0433d5423265d2f1a4e40273c050abd127f2fb5bbb61aa98",
+        "config/networks.json": "395d589ff6e6e263d8a8a0b71d880ad39c127b64f051e1b096e721382f697e1a",
         "config/parameters.yaml": "6819604fbaae8cc89071d1f27e07982359e4aa8134b96de5774cbc1223e849d6",
         "config/settings.py": "ee852b6caaf2be28a642ac75ae61d15aab1e863f65ae8b88ba359f07519348b5",
         "core/__init__.py": "278cf7b9cda014a2a7cda54676b6d22d0edf9d4812283bebd04ff0b6cda11745",
@@ -65,7 +65,7 @@
         "scripts/auto_payment_x10.py": "1eb41b4c9620bc00c261891f82bbfa49a3e7a9704f17a6255a91febc69360b97",
         "scripts/check_vault_x10.py": "bfdfcb1011bafecaa059c8d33395db0746a11f588a50d5ea7b6b25b02116ab9b",
         "scripts/create_draft.py": "980f173a3a895bc5c430d30bfeb19c53384bfdce800a23a76baf09112139ff40",
-        "scripts/demo_standalone_e2e.py": "88b17b62d0a125d03c547d892636f4e5abf057c2d3f26c433f8381b6e042e7ce",
+        "scripts/demo_standalone_e2e.py": "f360cd719af1762927b4a67de2a27eb0629f1d25d9f6e65cc6e3c9d9646490d6",
         "scripts/execute_delegated_deposit.py": "3ce3b2556f9d9c1e20f541449f8863b9f39aa943447c47c6d3464a436f4fe457",
         "scripts/issue_loan_x10.py": "6574223116f2861210a73ea3b4b52e8649354a3c10b2e0a7ebb091d1a4e7b997",
         "scripts/monitor_loan_maturity.py": "6ba20b6823c3bcc44a84ea5aa4868e2e4c5688d7d4970b4dc61c6cf761adc8ac",
@@ -96,7 +96,7 @@
         "tests/test_dashboard.py": "18da7d27878bd134e8072be23e90f7ace6ad318555c2a890d5dde53cb93c6d78",
         "tests/test_dispatcher.py": "69431f274a87533dadc392a0888e71fc8d6edaed17ed365f359f0b6b9831554d",
         "tests/test_rules.py": "fe3076b3be1c529655cb8277e5a8b419d3a95ba373e53600656a961de6834e9b",
-        "tests/test_sentinel_integration.py": "98e4051f5ebe9d95f92933179a81043d1b1efe268a3c2151494067a42711b6a3",
+        "tests/test_sentinel_integration.py": "60c57a6aee779a1902cf70934946783848ae5646fdcfab84d2bfc2feb534f2bb",
         "tests/test_systemic_stress.py": "3e41a24ee16a8720e956438c76cde27cab40d27d08c459f9f695051a8c049fbc"
     }
 }

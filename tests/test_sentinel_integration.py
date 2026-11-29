@@ -558,3 +558,85 @@ class TestMainAffectedNodesAndSentinel:
         assert alerts_recovered == []
         assert ("XLS65_NAV_PARITY", vault_id) in healthy_recovered
         assert ("XLS65_UNREALIZED_LOSS", vault_id) in healthy_recovered
+
+    def test_evaluate_snapshot_risk_lifecycle_vault_kind_and_telemetry_flags(self):
+        vault_id = "A" * 64
+        broker_id = "B" * 64
+
+        healthy_closed: list[tuple[str, str]] = []
+        metrics_closed: dict = {}
+        alerts_closed = evaluate_snapshot_risk(
+            {
+                "index": vault_id,
+                "node": {
+                    "LedgerEntryType": "Vault",
+                    "VaultKind": 1,
+                    "AssetsTotal": "100",
+                    "SharesTotal": "100",
+                    "LossUnrealized": "0",
+                },
+            },
+            {
+                "index": broker_id,
+                "node": {
+                    "LedgerEntryType": "LoanBroker",
+                    "CoverAvailable": "20",
+                    "DebtTotal": "100",
+                    "CoverRateMinimum": 10000,
+                },
+            },
+            ledger_index=22360010,
+            healthy_keys_out=healthy_closed,
+            metrics_out=metrics_closed,
+        )
+
+        assert alerts_closed == []
+        assert ("XLS65_LIFECYCLE_V1_1", vault_id) in healthy_closed
+        assert metrics_closed["vault"]["vault_kind"] == 1
+        assert metrics_closed["vault"]["phase"] == "ACTIVE_LOCKED"
+        assert metrics_closed["vault"]["lifecycle_status"] == "HEALTHY"
+        assert metrics_closed["vault"]["is_confidential"] is False
+        assert metrics_closed["vault"]["data_completeness"] == "COMPLETE"
+        assert metrics_closed["loan_broker"]["is_confidential"] is False
+        assert metrics_closed["loan_broker"]["data_completeness"] == "COMPLETE"
+
+        healthy_open: list[tuple[str, str]] = []
+        metrics_open: dict = {}
+        alerts_open = evaluate_snapshot_risk(
+            {
+                "index": vault_id,
+                "node": {
+                    "LedgerEntryType": "Vault",
+                    "VaultKind": 0,
+                    "AssetsTotal": "100",
+                    "SharesTotal": "100",
+                    "LossUnrealized": "0",
+                },
+            },
+            {
+                "index": broker_id,
+                "node": {
+                    "LedgerEntryType": "LoanBroker",
+                    "CoverAvailable": "20",
+                    "DebtTotal": "100",
+                    "CoverRateMinimum": 10000,
+                },
+            },
+            ledger_index=22360011,
+            healthy_keys_out=healthy_open,
+            metrics_out=metrics_open,
+        )
+
+        assert ("XLS65_LIFECYCLE_V1_1", vault_id) not in healthy_open
+        assert len(alerts_open) == 1
+        assert alerts_open[0]["source"] == "XLS65_LIFECYCLE_V1_1"
+        assert alerts_open[0]["level"] == "WARNING"
+        assert alerts_open[0]["object_id"] == vault_id
+        assert alerts_open[0]["metrics"]["status"] == "INVALID_OPEN_ENDED_FOR_V1_1"
+        assert metrics_open["vault"]["vault_kind"] == 0
+        assert metrics_open["vault"]["phase"] == "OPEN_ENDED"
+        assert metrics_open["vault"]["lifecycle_status"] == "INVALID_OPEN_ENDED_FOR_V1_1"
+        assert metrics_open["vault"]["is_confidential"] is False
+        assert metrics_open["vault"]["data_completeness"] == "COMPLETE"
+        assert metrics_open["loan_broker"]["is_confidential"] is False
+        assert metrics_open["loan_broker"]["data_completeness"] == "COMPLETE"

@@ -9,6 +9,11 @@
     "websocket": "wss://s.altnet.rippletest.net:51233",
     "rpc": "https://s.altnet.rippletest.net:51234"
   },
+  "mainnet": {
+    "network_id": 0,
+    "websocket": "wss://xrplcluster.com",
+    "rpc": "https://xrplcluster.com"
+  },
   "standalone": {
     "network_id": 0,
     "websocket": "ws://localhost:6006",
