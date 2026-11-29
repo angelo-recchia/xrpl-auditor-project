@@ -1,8 +1,8 @@
 {
     "project": "Proyecto Hermes v2.0.0",
     "author": "Angelo Recchia",
-    "timestamp_utc": "2026-11-29T10:59:49.369730+00:00",
-    "master_repository_sha256": "eb11b71f5ee1caeba23809a97e9b910b39e9098802e8afdee1626c682fd714b8",
+    "timestamp_utc": "2026-11-29T12:57:27.755853+00:00",
+    "master_repository_sha256": "48d480492e285f5e8feb3aa096c2e17bbab99f016c752cc168c602296b4f52a3",
     "files_manifest": {
         ".env.example": "f50813f43a53ece27fac281fcb5ef695485cbf8d167b5078cfec9ca374e16ee7",
         ".gitignore": "7a2faae0758bdf0ad3a46536fe39a8ff4dbd57e0959928f1077f292f64fcbc74",
@@ -11,8 +11,8 @@
         "Dockerfile": "9505a649c3268168b50b824088e6208b83ed8e34cb1afd3026ab2dfa2e4b9942",
         "GRANT_DECK_HERMES.md": "3e069fb88a803cfb652afad0b55ec98b93bdb1a06713f5b5ef5d77ebb9016e16",
         "LICENSE": "af7b90a77202f1586b1b87a9467eb023f5fe972dd42a49da42fa9b81441dad79",
-        "README.md": "012aa5619144fd9b3f654a052f6ad656c7c5a39fe8176121212f5f3a4f6ed01a",
-        "RESEARCH_PROPOSAL_HERMES.md": "f372508cf33ccf2675b416e8e540b1023c098d4972116636e9d920e9fca87f27",
+        "README.md": "d82a87c043b1a73df6241ee33b8de6fc57783e367c7c3e8cec97e974966df2d6",
+        "RESEARCH_PROPOSAL_HERMES.md": "fcce52fa007f17814d84b2d77fd0d0b4786082fc45e2aded248daf8151cc20a7",
         "auditoria_final.txt": "34ff639d2ea626624f209bca7d4636ea368dc0a89e480cb390325ef74a0e931b",
         "docker-compose.yml": "ac1619b5391fb267827200212ce83b6f8fd99397bcf4dae98e1212b73a1905ea",
         "main.py": "569f33f1e61171ce7a9810093aff5d51f2981be26a3adaf0651dfc99a12ecaf2",

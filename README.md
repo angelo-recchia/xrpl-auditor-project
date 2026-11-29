@@ -24,6 +24,7 @@ Project Hermes operates strictly as an off-chain audit and risk governance layer
 * **Loan Broker:** Hermes does not manage credit facilities or handle pool funds. It passively audits the Loan Broker by continuously evaluating First-Loss Capital Ratio (`FLCR >= 10%`) compliance under `LendingProtocolV1_1` cash-basis accounting (`EffectiveDebt = PrincipalDebt + RealizedInterest`).
 * **Borrower:** Hermes does not issue loans or conduct off-chain credit scoring. It deterministically audits single-borrower exposure (`max_borrower_share <= 20%`) and portfolio concentration (`HHI <= 0.25`, `config/parameters.yaml`) to prevent systemic exposure.
 * **Depositor:** Depositors do not interact directly with Hermes; they are the primary protected institutional entity. Hermes runs real-time telemetry across a 4-Tier Matrix (`VERDE`, `AMARILLO`, `NARANJA`, `ROJO` / `CRITICAL_DEEP_FREEZE`) and dispatches resilient non-blocking alerts.
+* **Scope (v2.0 vs. Phase 2):** v2.0 operates as an isolated **single-vault sentinel** per instance to guarantee deterministic execution and fault isolation; **Phase 2 / Milestone 2** introduces native multi-vault orchestration.
 
 ---
 
@@ -53,13 +54,15 @@ xrpl-auditor-project/
 ├── run_sentinel.py                 # Single-shot live audit entrypoint
 ├── config/
 │   ├── settings.py                 # Dynamic env/YAML/JSON settings loader
-│   ├── networks.json               # Testnet, Devnet & local Standalone (ws://localhost:6006)
+│   ├── networks.json               # Mainnet, Testnet, Devnet & local Standalone (ws://localhost:6006)
 │   └── parameters.yaml             # Institutional FLCR, HHI & borrower concentration thresholds
 ├── core/
 │   ├── ledger_client.py            # Correlated JSON-RPC (101/102), 64-hex refresh (201/202) & backoff
 │   ├── llm_client.py               # Optional Gemini 4 Hydrogen connector (Zero-LLM fallback)
 │   ├── auditor.py                  # LTV / DSCR credit position auditor
 │   └── notifier.py                 # Async Telegram alert transport
+├── dashboard/
+│   └── server.py                   # Live local risk dashboard & metrics (http://127.0.0.1:8080)
 ├── evaluators/
 │   ├── rules.py                    # Deterministic Decimal rules (V1_1, flags, NAV, 1/10th bps, 60s buffer)
 │   └── ui_verifier.py              # Front-end vs. ledger consistency verifier
@@ -71,10 +74,12 @@ xrpl-auditor-project/
 │   └── multisig_builder.py         # Non-custodial DRAFT_UNSIGNED emergency payload builder
 ├── telemetry/
 │   └── crypto_anchor.py            # SHA-256 / HMAC-SHA256 audit proof anchoring
+├── scripts/
+│   └── demo_standalone_e2e.py      # E2E deterministic demo with --dashboard flag
 ├── specs/
 │   ├── FINANCIAL_ARCHITECTURE.md   # Quantitative model, tranche waterfall & standalone sandbox
 │   └── xls65_xls66_spec.md         # Protocol specifications for XLS-65 / XLS-66
-├── tests/                          # Deterministic pytest suite (rules, dispatcher, AffectedNodes, stress)
+├── tests/                          # Deterministic pytest suite (rules, dispatcher, AffectedNodes, stress, dashboard)
 ├── Dockerfile                      # Containerized sentinel runtime
 ├── docker-compose.yml              # Agnostic deployment + xrpld -a --start standalone sandbox
 ├── .env.example                    # Public environment template (no secrets)
@@ -144,9 +149,20 @@ python main.py
 
 # 3. Run offline/sovereign Docker Standalone sandbox (xrpld -a --start on ws://localhost:6006)
 docker compose --profile standalone up -d
+```
 
-# 4. Run deterministic QA test suite
-python -m pytest tests/test_rules.py tests/test_dispatcher.py tests/test_sentinel_integration.py tests/test_systemic_stress.py -v
+### Demo E2E en vivo con Dashboard (`http://127.0.0.1:8080`)
+Ejecuta la simulación determinista de 3 fases (`HEALTHY` → `WARNING` → `CRITICAL_DEEP_FREEZE`) con `0` tokens IA mientras visualizas la telemetría en tiempo real en la UI local:
+
+```bash
+python scripts/demo_standalone_e2e.py --dashboard
+```
+
+### QA Tests (Estado verificado: `89+ passed` en `pytest`)
+Ejecuta la suite determinista completa (incluyendo `tests/test_dashboard.py`):
+
+```bash
+python -m pytest -v
 ```
 
 ---

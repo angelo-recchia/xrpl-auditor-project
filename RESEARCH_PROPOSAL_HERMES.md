@@ -59,6 +59,11 @@ Project Hermes resolves these vulnerabilities through a Hybrid Off-Chain Audit M
 * `browser/engine.py` & `evaluators/ui_verifier.py`: Playwright integration executing headlessly to capture and cross-verify dApp UI states.
 * `core/llm_client.py`: Official `google-genai` connector for `gemini-4-hydrogen` (`temperature=0.1`, dynamic `ThinkingConfig`) with zero-LLM fallback.
 * `dispatchers/alert_queue.py`: Bounded async alert queue (`QUEUE_MAX_SIZE = 1000`, Dropping Policy) and Circuit Breaker with *Half-Open* recovery (`COOLDOWN_PERIOD = 30s`).
+* `dashboard/server.py` & `scripts/demo_standalone_e2e.py`: Read-only real-time observability layer at `http://127.0.0.1:8080` and `--dashboard` live stress demo running with **0 AI tokens / 0 external LLM calls**.
+
+#### Architectural Scope & Automated Verification
+* **Scope (v2.0 vs. Milestone 2 / Phase 2):** **v2.0** operates isolated per vault (**single-vault sentinel**) to guarantee deterministic execution and fault isolation, while **Milestone 2 / Phase 2** will implement native **multi-vault** support.
+* **Automated Verification (`89+ passed` in `pytest`):** Full regression suite covering deterministic `Decimal` rules (`evaluators/rules.py`), `AffectedNodes` lifecycle/integration, `alert_queue` with Half-Open Circuit Breaker, systemic stress scenarios, and read-only `dashboard` telemetry.
 
 ---
 
