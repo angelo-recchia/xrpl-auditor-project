@@ -97,7 +97,7 @@ Hermes executes continuous deterministic evaluation (`decimal.Decimal`, `ROUND_D
 * **First-Loss Capital Ratio (FLCR — V1_1 Cash-Basis):** Monitors `FirstLossCapital / (PrincipalDebt + RealizedInterest)` ignoring uncollected accrued interest, with zero-debt division guards and automatic `1/10th bps` (`0..100000`) on-chain `CoverRateMinimum` normalization.
 * **Vault Access, DeepFreeze & NAV Parity (XLS-65 / XLS-77d):** Sanitizes heterogeneous `Flags` (`int(flags, 0)`), audits `lsfVaultPrivate` (`0x00010000`), detects TrustLine Freeze (`0x00400000`/`0x00800000`) & DeepFreeze (`0x02000000`/`0x04000000`), enforces Closed-Ended 60s maturity buffers & `fixCleanup3_4_0` cover invariants, and verifies 6-decimal truncated `NAV per Share`.
 * **Concentration Risk (Share & HHI):** Enforces `max_borrower_share <= 20%` and `HHI <= 0.25` to prevent single-borrower capital over-exposure.
-* **Value at Risk ($\text{VaR}_{99\%}$):** Non-parametric tail-risk estimation documented in `specs/FINANCIAL_ARCHITECTURE.md`.
+* **Value at Risk** (**VaR (99%)**): Non-parametric tail-risk estimation documented in `specs/FINANCIAL_ARCHITECTURE.md`.
 
 ---
 
@@ -151,15 +151,15 @@ python main.py
 docker compose --profile standalone up -d
 ```
 
-### Demo E2E en vivo con Dashboard (`http://127.0.0.1:8080`)
-Ejecuta la simulación determinista de 3 fases (`HEALTHY` → `WARNING` → `CRITICAL_DEEP_FREEZE`) con `0` tokens IA mientras visualizas la telemetría en tiempo real en la UI local:
+### Live E2E Demo with Dashboard (`http://127.0.0.1:8080`)
+Run the deterministic 3-phase simulation (`HEALTHY` → `WARNING` → `CRITICAL_DEEP_FREEZE`) with `0` AI tokens while inspecting real-time telemetry in the local UI:
 
 ```bash
 python scripts/demo_standalone_e2e.py --dashboard
 ```
 
-### QA Tests (Estado verificado: `89+ passed` en `pytest`)
-Ejecuta la suite determinista completa (incluyendo `tests/test_dashboard.py`):
+### QA Tests (Verified status: `89+ passed` in `pytest`)
+Run the full deterministic test suite (including `tests/test_dashboard.py`):
 
 ```bash
 python -m pytest -v
