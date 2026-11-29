@@ -253,12 +253,18 @@ class AlertQueueDispatcher:
         evita HTTP 400 por guiones bajos (_) o Markdown de LLM y respeta límite 4096 chars.
         """
         raw_level = str(alert.get("level", "INFO")).upper()
+        if any(token in raw_level for token in ("CRITICAL", "RED", "FREEZE")):
+            icon = "🚨"
+        elif any(token in raw_level for token in ("WARNING", "WARN", "YELLOW")):
+            icon = "⚠️"
+        else:
+            icon = "ℹ️"
         raw_message = str(alert.get("message", ""))[:3800]
-        level = html.escape(raw_level, quote=False)
-        message = html.escape(raw_message, quote=False)
+        safe_level = html.escape(raw_level, quote=False)
+        safe_message = html.escape(raw_message, quote=False)
         return {
             "chat_id": self.settings.telegram_chat_id,
-            "text": f"<b>[HERMES SENTINEL - NIVEL: {level}]</b>\n\n{message}",
+            "text": f"<b>{icon} [HERMES SENTINEL - NIVEL: {safe_level}]</b>\n\n{safe_message}",
             "parse_mode": "HTML",
         }
 

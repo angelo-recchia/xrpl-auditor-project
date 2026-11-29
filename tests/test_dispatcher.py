@@ -97,8 +97,26 @@ class TestAlertQueueDispatcher:
             }
         )
         assert payload["parse_mode"] == "HTML"
-        assert "<b>[HERMES SENTINEL - NIVEL: CRITICAL_DEEP_FREEZE]</b>" in payload["text"]
+        assert "<b>🚨 [HERMES SENTINEL - NIVEL: CRITICAL_DEEP_FREEZE]</b>" in payload["text"]
         assert "&lt;Vault_1&gt; &amp; XLS66_FLCR_SOLVENCY" in payload["text"]
+
+        payload_warn = dispatcher._build_telegram_payload(
+            {
+                "level": "warning",
+                "message": "FLCR en zona preventiva",
+            }
+        )
+        assert payload_warn["parse_mode"] == "HTML"
+        assert "<b>⚠️ [HERMES SENTINEL - NIVEL: WARNING]</b>" in payload_warn["text"]
+
+        payload_info = dispatcher._build_telegram_payload(
+            {
+                "level": "info",
+                "message": "Estado operativo",
+            }
+        )
+        assert payload_info["parse_mode"] == "HTML"
+        assert "<b>ℹ️ [HERMES SENTINEL - NIVEL: INFO]</b>" in payload_info["text"]
 
     @pytest.mark.asyncio
     async def test_process_queue_circuit_breaker_recovery_and_shutdown(self, tmp_path):
