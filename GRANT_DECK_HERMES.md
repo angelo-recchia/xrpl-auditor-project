@@ -27,10 +27,10 @@
 ---
 
 ### Slide 4: System Architecture & Implemented v1.2.0 Capabilities
-* **Networks:** Full support for Mainnet (`wss://xrplcluster.com`), Testnet, Devnet, and Standalone `rippled`.
-* **Protocol Rules:** `LendingProtocolV1_1` cash-basis FLCR, `Closed-Ended` 60s buffer, XLS-96 visibility flags (`is_confidential`, `data_completeness`), hex-safe `Flags` parsing, and 6-decimal NAV parity.
-* **Live Observability & Alerting:** Live Risk Dashboard (`--dashboard` at `http://127.0.0.1:8080`) + bounded `alert_queue.py` dispatcher with Half-Open Circuit Breaker and Telegram HTML severity alerts (`⚠️ WARNING` / `🚨 CRITICAL_DEEP_FREEZE`).
-* **Architectural Scope:** Release `v1.2.0` (v2.0 Architecture) operates as an isolated single-vault sentinel; Phase 2 / Milestone 2 scales the core to native multi-vault orchestration.
+* **Networks & Hardening:** Verified 24/7 operation on Devnet/Testnet + `rippled 3.5.0` Standalone (`Mainnet`-ready via config).
+* **Protocol Rules:** Deterministic single-vault `LendingProtocolV1_1` monitoring (cash-basis FLCR, `Closed-Ended` 60s buffer, DeepFreeze, `lsfVaultPrivate`, XLS-96 visibility flags, hex-safe `Flags` parsing, and 6-decimal NAV parity).
+* **Local Observability & Non-Custodial Alerts:** Local read-only Dashboard (`127.0.0.1:8080`) + bounded `alert_queue.py` dispatcher with Half-Open Circuit Breaker & non-custodial Telegram alerts (`DRAFT_UNSIGNED`, `⚠️ WARNING` / `🚨 CRITICAL_DEEP_FREEZE`).
+* **Architectural Scope & Roadmap Alignment:** Release `v1.2.0` (v2.0 Architecture) delivers isolated single-vault monitoring; Milestone 2 scales via concurrent `asyncio` multi-vault orchestration, Batch (`XLS-56`) parsing in `meta.AffectedNodes`, and SRE endpoints (`/metrics`, `/api/status`, `/health`). (`browser/engine.py` and `core/llm_client.py` remain strictly optional on-demand diagnostic tools outside the critical Grant path).
 
 ---
 
@@ -44,9 +44,9 @@
 ---
 
 ### Slide 6: Milestone Roadmap — $45,000 USD
-* **Milestone 1 ($15,000 USD):** Production Mainnet deployment upon XLS-65/66 v1.1 activation and core RPC/FLCR sentinel hardening.
-* **Milestone 2 ($15,000 USD):** Native multi-vault orchestration, Batch transaction support (`rippled 3.5.0`), and live Playwright + `gemini-4-hydrogen` dApp auditing.
-* **Milestone 3 ($15,000 USD):** Institutional SDK, Docker/VPS deployment guides, custody/multi-sig workflow integration, and pilot vault operators.
+* **Milestone 1 ($15,000 USD — Base Engine & Hardening):** Deterministic single-vault `LendingProtocolV1_1` monitoring (cash-basis, FLCR, DeepFreeze, `lsfVaultPrivate`), verified 24/7 operation on Devnet/Testnet + `rippled 3.5.0` Standalone (Mainnet-ready via config), local read-only Dashboard (`127.0.0.1:8080`) & non-custodial Telegram alerts (`DRAFT_UNSIGNED`).
+* **Milestone 2 ($15,000 USD — Multi-Vault Scalability & SRE):** Concurrent `asyncio` orchestration for N simultaneous vaults/LoanBrokers, Batch transaction (`XLS-56`) parsing in `meta.AffectedNodes`, and institutional SRE endpoints (`/metrics` Prometheus, `/api/status`, `/health`). (Keeping `browser/engine.py` and `core/llm_client.py` strictly as optional on-demand diagnostic tools outside the critical Grant path).
+* **Milestone 3 ($15,000 USD — Ecosystem SDK & Institutional Readiness):** Official Python SDK / CLI (`pip install`) with production Docker guides, Multi-Sig (`SignerList`) workflow connector for `DRAFT_UNSIGNED` payloads, and 2 documented live vault pilot monitoring reports (Devnet/Testnet or Mainnet) with public telemetry & community onboarding.
 
 ---
 

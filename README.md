@@ -105,9 +105,9 @@ Hermes executes continuous deterministic evaluation (`decimal.Decimal`, `ROUND_D
 
 | Milestone | Technical Scope | Deliverables | Budget |
 | :--- | :--- | :--- | :--- |
-| **Milestone 1** | Core RPC Listener & FLCR Evaluators | WebSocket stream, `core/ledger_client.py` & `evaluators/rules.py` | **$15,000 USD** |
-| **Milestone 2** | Playwright UI Engine & AI Classifier | Headless scraping (`browser/engine.py`) & `gemini-4-hydrogen` diagnostics | **$15,000 USD** |
-| **Milestone 3** | Docker Packaging, SDK & Documentation | `docker-compose.yml` (`xrpld -a --start` sandbox) & developer guides | **$15,000 USD** |
+| **Milestone 1** | **Base Engine & Hardening** | Deterministic single-vault `LendingProtocolV1_1` monitoring (cash-basis, FLCR, DeepFreeze, `lsfVaultPrivate`), verified 24/7 operation on Devnet/Testnet + `rippled 3.5.0` Standalone (Mainnet-ready via config), local read-only Dashboard (`127.0.0.1:8080`) & non-custodial Telegram alerts (`DRAFT_UNSIGNED`). | **$15,000 USD** |
+| **Milestone 2** | **Multi-Vault Scalability & SRE** | Concurrent `asyncio` orchestration for N simultaneous vaults/LoanBrokers, Batch transaction (`XLS-56`) parsing in `meta.AffectedNodes`, and institutional SRE endpoints (`/metrics` Prometheus, `/api/status`, `/health`). (Keeping `browser/engine.py` and `core/llm_client.py` strictly as optional on-demand diagnostic tools outside the critical Grant path). | **$15,000 USD** |
+| **Milestone 3** | **Ecosystem SDK & Institutional Readiness** | Official Python SDK / CLI (`pip install`) with production Docker guides, Multi-Sig (`SignerList`) workflow connector for `DRAFT_UNSIGNED` payloads, and 2 documented live vault pilot monitoring reports (Devnet/Testnet or Mainnet) with public telemetry & community onboarding. | **$15,000 USD** |
 
 ---
 

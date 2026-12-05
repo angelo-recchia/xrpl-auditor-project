@@ -73,9 +73,9 @@ The funding request is structured into three sequential, deliverable-based miles
 
 | Milestone | Key Focus & Technical Scope | Target Deliverables (Auditable on GitHub) | Budget |
 | :--- | :--- | :--- | :--- |
-| **Milestone 1** | **Core Sentinel Engine & FLCR Evaluators (Testnet/Devnet)** | • Fully functional WebSocket/RPC listener.<br>• Deterministic risk rules library (`evaluators/rules.py`).<br>• Testnet execution scripts simulating FLCR depletion.<br>• Unit test coverage > 85%. | **$15,000 USD** |
-| **Milestone 2** | **UI Audit Engine (Playwright) & AI Risk Classifier** | • Headless Playwright integration for dApp scraping.<br>• Discrepancy detection & critical briefing module (`gemini-4-hydrogen`).<br>• Multi-channel alerting pipeline (Webhooks/Telegram + Circuit Breaker). | **$15,000 USD** |
-| **Milestone 3** | **Docker Packaging, SDK & Validator Documentation** | • Single-command Docker Compose deployment (`docker compose up` & `xrpld -a --start` standalone sandbox).<br>• Open-source Python/TypeScript SDK.<br>• Developer documentation & deployment guide for node operators. | **$15,000 USD** |
+| **Milestone 1** | **Base Engine & Hardening** | Deterministic single-vault `LendingProtocolV1_1` monitoring (cash-basis, FLCR, DeepFreeze, `lsfVaultPrivate`), verified 24/7 operation on Devnet/Testnet + `rippled 3.5.0` Standalone (Mainnet-ready via config), local read-only Dashboard (`127.0.0.1:8080`) & non-custodial Telegram alerts (`DRAFT_UNSIGNED`). | **$15,000 USD** |
+| **Milestone 2** | **Multi-Vault Scalability & SRE** | Concurrent `asyncio` orchestration for N simultaneous vaults/LoanBrokers, Batch transaction (`XLS-56`) parsing in `meta.AffectedNodes`, and institutional SRE endpoints (`/metrics` Prometheus, `/api/status`, `/health`). (Keeping `browser/engine.py` and `core/llm_client.py` strictly as optional on-demand diagnostic tools outside the critical Grant path). | **$15,000 USD** |
+| **Milestone 3** | **Ecosystem SDK & Institutional Readiness** | Official Python SDK / CLI (`pip install`) with production Docker guides, Multi-Sig (`SignerList`) workflow connector for `DRAFT_UNSIGNED` payloads, and 2 documented live vault pilot monitoring reports (Devnet/Testnet or Mainnet) with public telemetry & community onboarding. | **$15,000 USD** |
 
 ---
 

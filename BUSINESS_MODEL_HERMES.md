@@ -13,7 +13,7 @@ Las auditorías tradicionales en la industria Web3 dependen de firmas humanas o 
 - **Incapacidad de Monitoreo Continuo:** Las revisiones periódicas no detectan derivas de riesgo dinámicas entre bloques.
 
 ### 2. La Solución Hermes: Arquitectura de Agentes Ligeros
-Mediante evaluación determinista en Python (`Decimal` `ROUND_DOWN`) complementada bajo demanda con `gemini-4-hydrogen` (`core/llm_client.py`, migrado desde `gemini-3.8-flash`):
+Mediante evaluación determinista en Python (`Decimal` `ROUND_DOWN`) complementada bajo demanda con `gemini-4-hydrogen` (`core/llm_client.py`):
 - Coste de Vigilancia Continua (24/7 Online/Offline): **0 Tokens ($0.00 USD)** en cada ciclo de ledger mediante evaluación determinista pura.
 - Capa IA Opcional bajo demanda (gemini-4-hydrogen): **$0.00 USD** en Free Tier de Google AI Studio (o ~$0.015–$0.03 USD por auditoría visual completa de ~10k–20k tokens en Paid Tier), solo invocada ante alertas críticas o inspecciones UI.
 - **Frecuencia de Evaluación:** Monitoreo continuo bloque a bloque (cadencia de 3 a 5 segundos en XRPL).
